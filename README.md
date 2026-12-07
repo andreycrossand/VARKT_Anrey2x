@@ -19,10 +19,20 @@
 - активный аппарат должен соответствовать текущему этапу миссии;
 - перед каждым этапом проверьте заряд, топливо и активный корабль.
 
+Установка зависимости в проектное окружение:
+
+```bash
+./.venv/bin/python -m pip install -r requirements.txt
+```
+
+Важно: запускайте команды именно через `./.venv/bin/python`. Обычный
+системный `python3` не использует окружение проекта и может показать
+`ModuleNotFoundError: No module named 'krpc'`.
+
 Проверка связи:
 
 ```bash
-./.venv/bin/python connection_test.py
+./.venv/bin/python autopilot_softs/connection_test.py
 ```
 
 ## Порядок миссии
@@ -30,7 +40,7 @@
 ### 1. Выведение на орбиту Кербина
 
 ```bash
-./.venv/bin/python ascent_autopilot.py
+./.venv/bin/python autopilot_softs/ascent_autopilot.py
 ```
 
 Условия: ракета стоит на стартовом столе, тяга закрыта. Подтверждение: `ПУСК`.
@@ -40,7 +50,7 @@
 ### 2. Перелёт к Муне
 
 ```bash
-./.venv/bin/python mun_transfer_autopilot.py
+./.venv/bin/python autopilot_softs/mun_transfer_autopilot.py
 ```
 
 Условия: стабильная орбита Кербина с перицентром выше 75 км. Подтверждение: `ЛУНА`.
@@ -50,7 +60,7 @@
 ### 3. Посадка на Муну
 
 ```bash
-./.venv/bin/python mun_landing_autopilot.py
+./.venv/bin/python autopilot_softs/mun_landing_autopilot.py
 ```
 
 Условия: связанная орбита Муны в диапазоне 15-120 км. Подтверждение: `ПОСАДКА`.
@@ -60,7 +70,7 @@
 ### 4. Возвращение на Кербин
 
 ```bash
-./.venv/bin/python mun_return_autopilot.py
+./.venv/bin/python autopilot_softs/mun_return_autopilot.py
 ```
 
 Условия: аппарат неподвижно стоит на Муне. Подтверждение: `ДОМОЙ`.
@@ -77,17 +87,20 @@
 
 ## Файлы
 
-- `ascent_autopilot.py` - выведение на орбиту Кербина;
-- `mun_transfer_autopilot.py` - перелёт и захват Муны;
-- `mun_landing_autopilot.py` - выбор площадки и посадка;
-- `mun_return_autopilot.py` - полное возвращение;
-- `connection_test.py` - проверка kRPC;
+- `autopilot_softs/ascent_autopilot.py` - выведение на орбиту Кербина;
+- `autopilot_softs/mun_transfer_autopilot.py` - перелёт и захват Муны;
+- `autopilot_softs/mun_landing_autopilot.py` - математическая модель и посадка;
+- `autopilot_softs/landing_support.py` - поиск площадки, детали и проверки;
+- `autopilot_softs/mun_return_autopilot.py` - полное возвращение;
+- `autopilot_softs/connection_test.py` - проверка kRPC;
+- `requirements.txt` - зависимости Python;
 - `docs/Функции_автопилотов.md` - справочник по функциям;
 - `docs/Инструкция_по_автопилоту.pdf` - PDF-инструкция.
 
 ## Структура проекта
 
 - `craft/` - финальная ракета и две предыдущие проверенные сборки;
+- `autopilot_softs/` - все исполняемые скрипты автопилота;
 - `docs/` - инструкция, технический отчёт и справочник функций;
 - `telemetry/` - три последние записи выведения;
 - `research/` - конспекты, схемы и материалы физической модели;

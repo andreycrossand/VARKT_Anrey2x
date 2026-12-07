@@ -1,0 +1,293 @@
+{
+  "schema_version": 2,
+  "start_event": "after_poodle_clearance_and_final_alignment",
+  "time_basis": "KSP UT seconds; t = ut_begin - initial.ut_begin",
+  "sampling": "sequential RPC reads bracketed by ut_begin and ut_end; nominal 0.25 UT s",
+  "frames": {
+    "inertial": "body.non_rotating_reference_frame",
+    "surface": "body.reference_frame"
+  },
+  "units": "SI; LiquidFuel and Oxidizer in KSP resource units",
+  "vessel": "Luna-16 Mun Carrier V3 Fixed 3",
+  "body": "Mun",
+  "dry_mass_kg": 3531.500244140625,
+  "radius_m": 200000.0,
+  "mu_m3_s2": 65138397520.78069,
+  "surface_gravity_m_s2": 1.629016227964847,
+  "rotation_period_s": 138984.37657447575,
+  "body_angular_velocity_inertial_rad_s": [
+    0.0,
+    -4.5207853300062813e-05,
+    0.0
+  ],
+  "engines": [
+    {
+      "name": "smallRadialEngine",
+      "max_vacuum_thrust_n": 16000.0,
+      "vacuum_specific_impulse_s": 290.0
+    },
+    {
+      "name": "smallRadialEngine",
+      "max_vacuum_thrust_n": 16000.0,
+      "vacuum_specific_impulse_s": 290.0
+    },
+    {
+      "name": "smallRadialEngine",
+      "max_vacuum_thrust_n": 16000.0,
+      "vacuum_specific_impulse_s": 290.0
+    },
+    {
+      "name": "smallRadialEngine",
+      "max_vacuum_thrust_n": 16000.0,
+      "vacuum_specific_impulse_s": 290.0
+    },
+    {
+      "name": "smallRadialEngine",
+      "max_vacuum_thrust_n": 16000.0,
+      "vacuum_specific_impulse_s": 290.0
+    },
+    {
+      "name": "smallRadialEngine",
+      "max_vacuum_thrust_n": 16000.0,
+      "vacuum_specific_impulse_s": 290.0
+    },
+    {
+      "name": "smallRadialEngine",
+      "max_vacuum_thrust_n": 16000.0,
+      "vacuum_specific_impulse_s": 290.0
+    },
+    {
+      "name": "smallRadialEngine",
+      "max_vacuum_thrust_n": 16000.0,
+      "vacuum_specific_impulse_s": 290.0
+    }
+  ],
+  "settings": {
+    "descent_speed_profile": [
+      [
+        15000.0,
+        -85.0
+      ],
+      [
+        8000.0,
+        -65.0
+      ],
+      [
+        4000.0,
+        -45.0
+      ],
+      [
+        2000.0,
+        -30.0
+      ],
+      [
+        800.0,
+        -18.0
+      ],
+      [
+        300.0,
+        -10.0
+      ],
+      [
+        100.0,
+        -6.0
+      ],
+      [
+        30.0,
+        -3.0
+      ]
+    ],
+    "descent_burn_margin": 1.12,
+    "descent_burn_buffer_m": 100.0,
+    "touchdown_altitude_m": 4.0,
+    "touchdown_vertical_speed_m_s": 1.5,
+    "touchdown_horizontal_speed_m_s": 2.0,
+    "site_latitude_deg": -5.5550489109222525,
+    "site_longitude_deg": -95.47106103407121
+  },
+  "events": [
+    {
+      "ut_begin": 94047.67110087792,
+      "t_s": 0.0,
+      "event": "initial",
+      "wall_time_iso": "2026-12-08T01:21:01.743449+03:00",
+      "rails_warp_factor": 0,
+      "physics_warp_factor": 0,
+      "surface_altitude_m": 45322.272822724335,
+      "mean_altitude_m": 48605.639150763396,
+      "latitude_deg": -6.274432608707314,
+      "longitude_deg": -99.01280276228061,
+      "mass_kg": 12446.451171875,
+      "thrust_n": 0.0,
+      "available_thrust_n": 128000.0,
+      "throttle_at_sample": 0.0,
+      "liquid_fuel_units": 710.5625,
+      "oxidizer_units": 868.4652709960938,
+      "situation": "VesselSituation.sub_orbital",
+      "position_inertial_m_x": 239146.32847758813,
+      "position_inertial_m_y": -27170.298891164734,
+      "position_inertial_m_z": 62254.09425422459,
+      "velocity_inertial_m_s_x": -31.854727100973083,
+      "velocity_inertial_m_s_y": 15.766467418788647,
+      "velocity_inertial_m_s_z": 75.99946692951568,
+      "position_surface_m_x": -38712.07163073997,
+      "position_surface_m_y": -27170.298891164734,
+      "position_surface_m_z": -244065.38915991515,
+      "velocity_surface_m_s_x": 71.36232750445548,
+      "velocity_surface_m_s_y": 15.766467418788647,
+      "velocity_surface_m_s_z": 0.5083863783006133,
+      "direction_inertial_x": 0.37618756344247967,
+      "direction_inertial_y": -0.2133038341999054,
+      "direction_inertial_z": -0.9016566051824804,
+      "ut_end": 94047.67110087792
+    },
+    {
+      "ut_begin": 94391.21149153862,
+      "t_s": 343.54039066069527,
+      "event": "control_stopped",
+      "wall_time_iso": "2026-12-08T01:23:40.764403+03:00",
+      "rails_warp_factor": 0,
+      "physics_warp_factor": 0,
+      "surface_altitude_m": 3.8756544624629896,
+      "mean_altitude_m": 3621.80555963231,
+      "latitude_deg": -5.2098789089652735,
+      "longitude_deg": -93.83523822439071,
+      "mass_kg": 10574.4296875,
+      "thrust_n": 19650.947265625,
+      "available_thrust_n": 128000.0,
+      "throttle_at_sample": 0.1535230278968811,
+      "liquid_fuel_units": 542.08056640625,
+      "oxidizer_units": 662.54296875,
+      "situation": "VesselSituation.sub_orbital",
+      "position_inertial_m_x": 189741.52582244837,
+      "position_inertial_m_y": -18489.73300808307,
+      "position_inertial_m_z": 71541.05710166488,
+      "velocity_inertial_m_s_x": -4.564314890561616,
+      "velocity_inertial_m_s_y": 0.3121612641401632,
+      "velocity_inertial_m_s_z": 9.23932226060596,
+      "position_surface_m_x": -13563.503177587292,
+      "position_surface_m_y": -18489.73300808307,
+      "position_surface_m_z": -202326.47096760743,
+      "velocity_surface_m_s_x": 1.153436394655328,
+      "velocity_surface_m_s_y": 0.3121612641401632,
+      "velocity_surface_m_s_z": 0.9361333251784902,
+      "direction_inertial_x": 0.9654350977173671,
+      "direction_inertial_y": -0.186672180891037,
+      "direction_inertial_z": -0.18190246058015314,
+      "ut_end": 94391.21149153862
+    },
+    {
+      "ut_begin": 94392.0914915388,
+      "t_s": 344.42039066087455,
+      "event": "touchdown",
+      "wall_time_iso": "2026-12-08T01:23:41.631720+03:00",
+      "rails_warp_factor": 0,
+      "physics_warp_factor": 0,
+      "surface_altitude_m": 2.207716075150529,
+      "mean_altitude_m": 3620.381760150689,
+      "latitude_deg": -5.209824415260713,
+      "longitude_deg": -93.83497641500782,
+      "mass_kg": 10574.4296875,
+      "thrust_n": 0.0,
+      "available_thrust_n": 128000.0,
+      "throttle_at_sample": 0.0,
+      "liquid_fuel_units": 542.08056640625,
+      "oxidizer_units": 662.54296875,
+      "situation": "VesselSituation.landed",
+      "position_inertial_m_x": 189737.04235509373,
+      "position_inertial_m_y": -18489.410858806335,
+      "position_inertial_m_z": 71548.97841748083,
+      "velocity_inertial_m_s_x": -4.6613648718540865,
+      "velocity_inertial_m_s_y": 0.35088704139918997,
+      "velocity_inertial_m_s_z": 8.811648865293758,
+      "position_surface_m_x": -13562.485001204099,
+      "position_surface_m_y": -18489.410858806335,
+      "position_surface_m_z": -202325.13574649068,
+      "velocity_surface_m_s_x": 0.8045717676575173,
+      "velocity_surface_m_s_y": 0.35088704139918997,
+      "velocity_surface_m_s_z": 1.2013194317660094,
+      "direction_inertial_x": 0.8962357795598528,
+      "direction_inertial_y": -0.1645258218050003,
+      "direction_inertial_z": -0.4119375507071782,
+      "ut_end": 94392.0914915388
+    },
+    {
+      "ut_begin": 94394.17149153922,
+      "t_s": 346.5003906612983,
+      "event": "observation_end",
+      "wall_time_iso": "2026-12-08T01:23:43.724776+03:00",
+      "rails_warp_factor": 0,
+      "physics_warp_factor": 0,
+      "surface_altitude_m": 1.6616882517409977,
+      "mean_altitude_m": 3620.0729288448347,
+      "latitude_deg": -5.209526103612247,
+      "longitude_deg": -93.83482295470873,
+      "mass_kg": 10574.4296875,
+      "thrust_n": 0.0,
+      "available_thrust_n": 128000.0,
+      "throttle_at_sample": 0.0,
+      "liquid_fuel_units": 542.08056640625,
+      "oxidizer_units": 662.54296875,
+      "situation": "VesselSituation.landed",
+      "position_inertial_m_x": 189729.92421847934,
+      "position_inertial_m_y": -18488.32704323169,
+      "position_inertial_m_z": 71567.25311719514,
+      "velocity_inertial_m_s_x": -3.239187957322596,
+      "velocity_inertial_m_s_y": 0.1263795746305737,
+      "velocity_inertial_m_s_z": 8.519394597460082,
+      "position_surface_m_x": -13561.92896470819,
+      "position_surface_m_y": -18488.32704323169,
+      "position_surface_m_z": -202324.9612515638,
+      "velocity_surface_m_s_x": -0.05110499687258141,
+      "velocity_surface_m_s_y": 0.1263795746305737,
+      "velocity_surface_m_s_z": 0.027452363828496473,
+      "direction_inertial_x": 0.9964202614578728,
+      "direction_inertial_y": -0.052529335021972656,
+      "direction_inertial_z": 0.06623815405893041,
+      "ut_end": 94394.17149153922
+    }
+  ],
+  "status": "finished",
+  "site_prediction": {
+    "method": "numerical_retrograde_descent",
+    "footprint_radius_m": 1500.0,
+    "maximum_estimated_slope_deg": 5.0,
+    "assumptions": "instant attitude, spherical constant-height terrain, 8 s separation"
+  },
+  "initial": {
+    "ut_begin": 94047.67110087792,
+    "t_s": 0.0,
+    "event": "initial",
+    "wall_time_iso": "2026-12-08T01:21:01.743449+03:00",
+    "rails_warp_factor": 0,
+    "physics_warp_factor": 0,
+    "surface_altitude_m": 45322.272822724335,
+    "mean_altitude_m": 48605.639150763396,
+    "latitude_deg": -6.274432608707314,
+    "longitude_deg": -99.01280276228061,
+    "mass_kg": 12446.451171875,
+    "thrust_n": 0.0,
+    "available_thrust_n": 128000.0,
+    "throttle_at_sample": 0.0,
+    "liquid_fuel_units": 710.5625,
+    "oxidizer_units": 868.4652709960938,
+    "situation": "VesselSituation.sub_orbital",
+    "position_inertial_m_x": 239146.32847758813,
+    "position_inertial_m_y": -27170.298891164734,
+    "position_inertial_m_z": 62254.09425422459,
+    "velocity_inertial_m_s_x": -31.854727100973083,
+    "velocity_inertial_m_s_y": 15.766467418788647,
+    "velocity_inertial_m_s_z": 75.99946692951568,
+    "position_surface_m_x": -38712.07163073997,
+    "position_surface_m_y": -27170.298891164734,
+    "position_surface_m_z": -244065.38915991515,
+    "velocity_surface_m_s_x": 71.36232750445548,
+    "velocity_surface_m_s_y": 15.766467418788647,
+    "velocity_surface_m_s_z": 0.5083863783006133,
+    "direction_inertial_x": 0.37618756344247967,
+    "direction_inertial_y": -0.2133038341999054,
+    "direction_inertial_z": -0.9016566051824804,
+    "ut_end": 94047.67110087792
+  },
+  "error": null
+}
