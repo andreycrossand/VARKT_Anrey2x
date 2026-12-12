@@ -1,0 +1,111 @@
+{
+  "source": "/Users/andrejglyva/Desktop/MAI/Луна-16_KSP/telemetry/reference_landing_20261208_012101",
+  "model": "planar five-state inertial polar ODE; no body rotation; flat terrain",
+  "comparison_velocity_frame": "body.non_rotating_reference_frame",
+  "flight_guidance_velocity_frame": "body.reference_frame (unchanged autopilot)",
+  "integrator": "RK4; held throttle between control updates",
+  "dt_s": 0.01,
+  "control_period_s": 0.05,
+  "parameters": {
+    "mu": 65138397520.78069,
+    "radius": 200000.0,
+    "gravity": 1.629016227964847,
+    "thrust": 128000.0,
+    "isp": 290.0,
+    "dry_mass": 3531.500244140625,
+    "terrain_elevation": 3618.1740440755384,
+    "contact_clearance": 2.207716075150529,
+    "settings": {
+      "descent_speed_profile": [
+        [
+          15000.0,
+          -85.0
+        ],
+        [
+          8000.0,
+          -65.0
+        ],
+        [
+          4000.0,
+          -45.0
+        ],
+        [
+          2000.0,
+          -30.0
+        ],
+        [
+          800.0,
+          -18.0
+        ],
+        [
+          300.0,
+          -10.0
+        ],
+        [
+          100.0,
+          -6.0
+        ],
+        [
+          30.0,
+          -3.0
+        ]
+      ],
+      "descent_burn_margin": 1.12,
+      "descent_burn_buffer_m": 100.0,
+      "touchdown_altitude_m": 4.0,
+      "touchdown_vertical_speed_m_s": 1.5,
+      "touchdown_horizontal_speed_m_s": 2.0,
+      "site_latitude_deg": -5.5550489109222525,
+      "site_longitude_deg": -95.47106103407121
+    }
+  },
+  "initial_state": {
+    "r_m": 248605.6391507634,
+    "phi_rad": 0.0,
+    "vr_m_s": -13.334543403370995,
+    "vphi_m_s": 82.83365293972828,
+    "mass_kg": 12446.451171875
+  },
+  "model_touchdown_s": 353.34732143541663,
+  "ksp_touchdown_s": 344.42039066087455,
+  "touchdown_error_s": 8.926930774542086,
+  "model_control_stopped_s": 352.24999999999613,
+  "model_propellant_used_kg": 1898.8116421009927,
+  "ksp_propellant_used_kg": 1872.021484375,
+  "propellant_error_kg": 26.790157725992685,
+  "finer_dt_s": 0.005,
+  "finer_touchdown_s": 353.347321432838,
+  "step_halving_touchdown_difference_s": -2.5786448532016948e-09,
+  "comparison_spacing_s": 0.25,
+  "comparison_end_s": 344.25,
+  "errors": {
+    "altitude_m": {
+      "rmse": 15.215100124203643,
+      "max_abs": 60.64514676072031
+    },
+    "vertical_speed_m_s": {
+      "rmse": 1.1130089155029042,
+      "max_abs": 5.627672848323723
+    },
+    "horizontal_speed_m_s": {
+      "rmse": 3.701507787287441,
+      "max_abs": 10.721862543438858
+    },
+    "mass_kg": {
+      "rmse": 5.517061780517406,
+      "max_abs": 24.036260084312744
+    }
+  },
+  "assumptions": [
+    "Тяга модели мгновенно ориентирована против инерциальной скорости; динамика поворота отсутствует.",
+    "Движение плоское; вращение Муны полностью отброшено.",
+    "Полётный автопилот не изменён и ориентируется по скорости поверхности вращающейся Муны.",
+    "Скорости модели и KSP на графиках взяты в одной невращающейся системе.",
+    "Контроллер обновляется через фиксированные игровые интервалы, а в KSP — с переменными задержками RPC.",
+    "Поверхность сферическая на измеренной высоте точки касания, реальный рельеф вдоль пути не моделируется.",
+    "Расстояние центра до поверхности при контакте взято из записи касания.",
+    "Все двигатели имеют постоянную вакуумную тягу и Isp; начальная масса включает всё топливо.",
+    "Ускорение времени KSP не применяется к физическому времени расчёта.",
+    "Тот же эксперимент использован для задания геометрии: это воспроизведение, не независимая проверка."
+  ]
+}

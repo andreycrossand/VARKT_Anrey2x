@@ -1,6 +1,5 @@
 """Проверки физики, численного метода и переноса закона управления."""
 import ast
-from dataclasses import replace
 import math
 import random
 import unittest
@@ -34,11 +33,25 @@ class ModelTests(unittest.TestCase):
         expected = self.initial[4]-gas*self.p.thrust/(self.p.isp*model.G0)
         self.assertAlmostEqual(state[4], expected, places=7)
 
-    def test_rotation_makes_corotating_velocity_zero(self):
-        r = 220000
-        state = (r, 0, 0, self.p.omega*r, 12000)
-        self.assertEqual(model.record(0, state, 0, self.p)['horizontal_speed_m_s'], 0)
-        self.assertEqual(model.rhs(state, self.p, 0)[4], 0)
+    def test_thrust_opposes_inertial_velocity(self):
+        state = (220000, 0, -30, -40, 12000)
+        coast = model.rhs(state, self.p, 0)
+        burn = model.rhs(state, self.p, 1)
+        acceleration = self.p.thrust/state[4]
+        self.assertAlmostEqual(burn[2]-coast[2], acceleration*30/50)
+        self.assertAlmostEqual(burn[3]-coast[3], acceleration*40/50)
+        self.assertEqual(model.record(0, state, 1, self.p)['horizontal_speed_m_s'], 40)
+
+    def test_comparison_uses_inertial_telemetry(self):
+        row = dict(t_s=0, mean_altitude_m=20000, mass_kg=12000)
+        for axis, pos, vi, vs in zip('xyz', (220000, 0, 0), (-3, 4, 12), (-3, 0, 0)):
+            row[f'position_inertial_m_{axis}'] = pos
+            row[f'velocity_inertial_m_s_{axis}'] = vi
+            row[f'position_surface_m_{axis}'] = pos
+            row[f'velocity_surface_m_s_{axis}'] = vs
+        measured = model.measured_series([row])[0]
+        self.assertEqual(measured['vertical_speed_m_s'], -3)
+        self.assertAlmostEqual(measured['horizontal_speed_m_s'], math.hypot(4, 12))
 
     def test_controller_matches_flown_source(self):
         # Только три чистые функции: снимок не импортируется и к KSP не подключается.

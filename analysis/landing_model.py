@@ -6,8 +6,11 @@
 matplotlib, дополнительно сохраняется график. kRPC и запущенный KSP не нужны.
 
 Модель: центральная гравитация, переменная масса, мгновенное ретроградное
-наведение, газ с дискретным обновлением. Вращение проецируется на нормаль
-начальной орбитальной плоскости; движение поперёк этой плоскости отброшено.
+наведение, газ с дискретным обновлением. Вращением Муны пренебрегаем:
+наведение и выбор газа используют инерциальные скорости, как в документе
+«Физическая_и_математическая_модель_Луна-16_упрощённая.docx».
+Рабочий посадочный автопилот по-прежнему использует скорость поверхности.
+Для сравнения из телеметрии берутся именно инерциальные скорости.
 Поверхность — сфера на высоте местности в точке фактического касания.
 Высота местности и расстояние центра аппарата до поверхности при контакте
 берутся из измерений как геометрические параметры, а не подгоняются по времени.
@@ -39,10 +42,6 @@ def length(v):
     return math.sqrt(dot(v, v))
 
 
-def cross(a, b):
-    return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
-
-
 def vector(row, prefix):
     return tuple(float(row[f'{prefix}_{axis}']) for axis in 'xyz')
 
@@ -55,7 +54,6 @@ class Parameters:
     thrust: float
     isp: float
     dry_mass: float
-    omega: float
     terrain_elevation: float
     contact_clearance: float
     settings: dict
@@ -85,15 +83,13 @@ def load_experiment(directory: Path):
     vt = length(tangent)
     if vt < 1e-9:
         raise ValueError('Начальная орбитальная плоскость не определена.')
-    normal = cross(up, tuple(v/vt for v in tangent))
-    omega = dot(data['body_angular_velocity_inertial_rad_s'], normal)
     engines = data['engines']
     thrust = sum(e['max_vacuum_thrust_n'] for e in engines)
     # Эффективный Isp выводится из суммарного расхода, а не среднего арифметического.
     isp = thrust / sum(e['max_vacuum_thrust_n']/e['vacuum_specific_impulse_s'] for e in engines)
     params = Parameters(data['mu_m3_s2'], data['radius_m'],
                         data['surface_gravity_m_s2'], thrust, isp,
-                        data['dry_mass_kg'], omega,
+                        data['dry_mass_kg'],
                         contact['mean_altitude_m']-contact['surface_altitude_m'],
                         contact['surface_altitude_m'], data['settings'])
     state = (radius, 0.0, vr, vt, initial['mass_kg'])
@@ -101,7 +97,7 @@ def load_experiment(directory: Path):
 
 
 def gas_command(height, vr, vh, mass, p: Parameters):
-    """Тот же закон газа, что в снимке автопилота опорного эксперимента."""
+    """Логика газа из полётного кода; vh здесь инерциальная скорость |vphi|."""
     target = next((speed for boundary, speed in p.settings['descent_speed_profile']
                    if height > boundary), -0.8)
     acceleration = max(0.1, p.thrust/max(mass, 1.0)-p.gravity)
@@ -121,14 +117,12 @@ def gas_command(height, vr, vh, mass, p: Parameters):
 def rhs(y: State, p: Parameters, gas: float) -> State:
     """Правые части пяти уравнений; газ постоянен между командами регулятора.
 
-    Тяга противоположна скорости поверхности:
-    cos(alpha)=-vr/Vs; sin(alpha)=-(vphi-omega*r)/Vs.
-    ОДУ скоростей при этом остаются в инерциальной системе.
+    Вращение Муны не учитывается. Тяга противоположна инерциальной скорости:
+    cos(alpha)=-vr/V; sin(alpha)=-vphi/V, V=hypot(vr, vphi).
     """
     r, phi, vr, vt, mass = y
-    surface_vt = vt-p.omega*r
-    speed = math.hypot(vr, surface_vt)
-    cos_alpha, sin_alpha = ((-vr/speed, -surface_vt/speed)
+    speed = math.hypot(vr, vt)
+    cos_alpha, sin_alpha = ((-vr/speed, -vt/speed)
                             if speed > 0.1 else (1.0, 0.0))
     thrust = gas*p.thrust
     return (vr, vt/r,
@@ -167,7 +161,7 @@ def simulate(p: Parameters, initial: State, dt=0.01, control_period=0.05, limit=
     next_control = 0.0
     while t < limit:
         height = y[0]-surface
-        vh = abs(y[3]-p.omega*y[0])
+        vh = abs(y[3])
         if t >= next_control-1e-10:
             if stopped is None:
                 if (height <= p.settings['touchdown_altitude_m']
@@ -204,15 +198,20 @@ def record(t, y, gas, p):
     r, phi, vr, vt, mass = y
     return dict(t_s=t, r_m=r, phi_rad=phi, altitude_m=r-p.radius,
                 radar_altitude_m=r-p.radius-p.terrain_elevation,
-                vertical_speed_m_s=vr, horizontal_speed_m_s=abs(vt-p.omega*r),
+                vertical_speed_m_s=vr, horizontal_speed_m_s=abs(vt),
                 inertial_tangential_speed_m_s=vt, mass_kg=mass, throttle=gas)
 
 
 def measured_series(rows):
+    """Инерциальные компоненты телеметрии для сравнения с невращающейся моделью.
+
+    Сам полёт KSP не меняется: его автопилот управляет по скорости поверхности.
+    Подмена инерциальной скорости поверхностной исказила бы график расхождений.
+    """
     result = []
     for row in rows:
-        position = vector(row, 'position_surface_m')
-        velocity = vector(row, 'velocity_surface_m_s')
+        position = vector(row, 'position_inertial_m')
+        velocity = vector(row, 'velocity_inertial_m_s')
         vr = dot(position, velocity)/length(position)
         vh = length(tuple(v-vr*x/length(position) for v, x in zip(velocity, position)))
         item = dict(t_s=float(row['t_s']), altitude_m=float(row['mean_altitude_m']),
@@ -277,7 +276,7 @@ def plot_results(paired, output):
     fig, axes = plt.subplots(2, 2, figsize=(12, 8), layout='constrained')
     names = [('altitude_m', 'Высота над средним радиусом, м'),
              ('vertical_speed_m_s', 'Вертикальная скорость, м/с'),
-             ('horizontal_speed_m_s', 'Скорость относительно поверхности по горизонтали, м/с'),
+             ('horizontal_speed_m_s', 'Инерциальная касательная скорость по модулю, м/с'),
              ('mass_kg', 'Масса, кг')]
     for ax, (key, title) in zip(axes.flat, names):
         ax.plot([r['t_s'] for r in paired], [r['ksp_'+key] for r in paired], label='KSP', lw=2)
@@ -285,7 +284,7 @@ def plot_results(paired, output):
         ax.set(title=title, xlabel='Игровое время от контрольной точки, с')
         ax.grid(alpha=0.3)
         ax.legend()
-    fig.suptitle('Опорная посадка Luna-16: расчёт и телеметрия\nОбщий участок до более раннего касания')
+    fig.suptitle('Luna-16: модель без вращения Муны и телеметрия KSP\nСкорости в инерциальной системе; общий участок до более раннего касания')
     fig.savefig(output/'comparison.png', dpi=160)
     plt.close(fig)
     return True
@@ -294,12 +293,12 @@ def plot_results(paired, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=REFERENCE)
-    parser.add_argument('--output', type=Path, default=ROOT/'analysis/results/reference_landing')
+    parser.add_argument('--output', type=Path, default=ROOT/'analysis/results/reference_landing_no_rotation')
     parser.add_argument('--dt', type=float, default=0.01)
     parser.add_argument('--control-period', type=float, default=0.05)
     args = parser.parse_args()
     p, initial, metadata, rows = load_experiment(args.data)
-    print('Решаю пять ОДУ; KSP и kRPC не используются.', flush=True)
+    print('Решаю пять ОДУ без вращения Муны; KSP и kRPC не используются.', flush=True)
     model, stopped = simulate(p, initial, args.dt, args.control_period)
     finer, _ = simulate(p, initial, args.dt/2, args.control_period)
     contact = next(e for e in metadata['events'] if e['event'] == 'touchdown')
@@ -307,7 +306,9 @@ def main():
     used_model = initial[4]-model[-1]['mass_kg']
     used_ksp = initial[4]-contact['mass_kg']
     summary = dict(source=str(args.data.resolve()),
-                   model='planar five-state inertial polar ODE; projected body rotation; flat terrain',
+                   model='planar five-state inertial polar ODE; no body rotation; flat terrain',
+                   comparison_velocity_frame='body.non_rotating_reference_frame',
+                   flight_guidance_velocity_frame='body.reference_frame (unchanged autopilot)',
                    integrator='RK4; held throttle between control updates', dt_s=args.dt,
                    control_period_s=args.control_period,
                    parameters=vars(p), initial_state=dict(zip(('r_m','phi_rad','vr_m_s','vphi_m_s','mass_kg'), initial)),
@@ -320,8 +321,10 @@ def main():
                    step_halving_touchdown_difference_s=finer[-1]['t_s']-model[-1]['t_s'],
                    comparison_spacing_s=0.25, comparison_end_s=paired[-1]['t_s'], errors=errors,
                    assumptions=[
-                       'Тяга мгновенно ориентирована против скорости поверхности; динамика поворота отсутствует.',
-                       'Движение плоское; вращение тела учтено только проекцией на нормаль начальной плоскости.',
+                       'Тяга модели мгновенно ориентирована против инерциальной скорости; динамика поворота отсутствует.',
+                       'Движение плоское; вращение Муны полностью отброшено.',
+                       'Полётный автопилот не изменён и ориентируется по скорости поверхности вращающейся Муны.',
+                       'Скорости модели и KSP на графиках взяты в одной невращающейся системе.',
                        'Контроллер обновляется через фиксированные игровые интервалы, а в KSP — с переменными задержками RPC.',
                        'Поверхность сферическая на измеренной высоте точки касания, реальный рельеф вдоль пути не моделируется.',
                        'Расстояние центра до поверхности при контакте взято из записи касания.',
