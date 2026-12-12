@@ -60,7 +60,7 @@
 ### 3. Посадка на Муну
 
 ```bash
-./.venv/bin/python autopilot_softs/mun_landing_autopilot.py
+./.venv/bin/python autopilot_softs/main.py
 ```
 
 Условия: связанная орбита Муны в диапазоне 15-120 км. Подтверждение: `ПОСАДКА`.
@@ -105,8 +105,8 @@
 
 - `autopilot_softs/ascent_autopilot.py` - выведение на орбиту Кербина;
 - `autopilot_softs/mun_transfer_autopilot.py` - перелёт и захват Муны;
-- `autopilot_softs/mun_landing_autopilot.py` - математическая модель и посадка;
-- `autopilot_softs/landing_support.py` - поиск площадки, детали и проверки;
+- `autopilot_softs/main.py` - математическая модель и посадка;
+- `autopilot_softs/main_support.py` - поиск площадки, детали и проверки;
 - `autopilot_softs/mun_return_autopilot.py` - полное возвращение;
 - `autopilot_softs/connection_test.py` - проверка kRPC;
 - `analysis/landing_model.py` - расчёт ОДУ и графики без вращения Муны;
