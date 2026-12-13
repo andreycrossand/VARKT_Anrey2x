@@ -1,4 +1,4 @@
-"""Плоская модель посадки: пять ОДУ, RK4, сравнение с опорной телеметрией.
+"""Посадка на Муну и Луну: общие пять ОДУ и RK4, разные параметры тела.
 
 Запуск из корня проекта:
     .venv/bin/python analysis/landing_model.py
@@ -15,6 +15,10 @@ matplotlib, дополнительно сохраняется график. kRPC
 Высота местности и расстояние центра аппарата до поверхности при контакте
 берутся из измерений как геометрические параметры, а не подгоняются по времени.
 Это воспроизведение данного эксперимента, не независимая верификация модели.
+Дополнительно рассчитывается тот же аппарат на реальной Луне с той же
+начальной высотой над модельной поверхностью, скоростями и запасом топлива.
+Одинаковая высотная поправка поверхности — условие сравнения, не реальный
+рельеф Луны. Это расчётный сценарий, а не реконструкция миссии «Луна-16».
 """
 
 from __future__ import annotations
@@ -25,12 +29,15 @@ import csv
 import hashlib
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / 'telemetry/reference_landing_20261208_012101'
 G0 = 9.80665
+MOON_RADIUS_M = 1_737_400.0
+MOON_MU_M3_S2 = 4.902800e12
+MOON_PARAMETERS_SOURCE = 'https://ssd.jpl.nasa.gov/sats/phys_par/'
 State = tuple[float, float, float, float, float]  # r, phi, vr, vphi, m
 
 
@@ -94,6 +101,13 @@ def load_experiment(directory: Path):
                         contact['surface_altitude_m'], data['settings'])
     state = (radius, 0.0, vr, vt, initial['mass_kg'])
     return params, state, data, measurements
+
+
+def parameters_for_body(p: Parameters, initial: State, *, radius: float, mu: float):
+    """Меняет только тело; сохраняет аппарат и начальную высоту над поверхностью."""
+    parameters = replace(p, radius=radius, mu=mu, gravity=mu/radius**2)
+    state = (radius + (initial[0]-p.radius), *initial[1:])
+    return parameters, state
 
 
 def gas_command(height, vr, vh, mass, p: Parameters):
@@ -266,7 +280,7 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def plot_results(paired, output):
+def plot_results(paired, output, *, models=None):
     try:
         import matplotlib
         matplotlib.use('Agg')
@@ -278,14 +292,28 @@ def plot_results(paired, output):
              ('vertical_speed_m_s', 'Вертикальная скорость, м/с'),
              ('horizontal_speed_m_s', 'Инерциальная касательная скорость по модулю, м/с'),
              ('mass_kg', 'Масса, кг')]
+    if models is not None:
+        names[0] = ('radar_altitude_m', 'Высота над модельной поверхностью, м')
     for ax, (key, title) in zip(axes.flat, names):
-        ax.plot([r['t_s'] for r in paired], [r['ksp_'+key] for r in paired], label='KSP', lw=2)
-        ax.plot([r['t_s'] for r in paired], [r['model_'+key] for r in paired], label='Модель (2D)', ls='--')
-        ax.set(title=title, xlabel='Игровое время от контрольной точки, с')
+        if models is None:
+            ax.plot([r['t_s'] for r in paired], [r['ksp_'+key] for r in paired], label='KSP', lw=2)
+            ax.plot([r['t_s'] for r in paired], [r['model_'+key] for r in paired], label='Модель (2D)', ls='--')
+        else:
+            for index, (label, rows) in enumerate(models):
+                ax.plot([r['t_s'] for r in rows], [r[key] for r in rows],
+                        label=label, lw=2, ls='-' if index == 0 else '--')
+        xlabel = ('Игровое время от контрольной точки, с' if models is None
+                  else 'Время от контрольной точки, с')
+        ax.set(title=title, xlabel=xlabel)
         ax.grid(alpha=0.3)
         ax.legend()
-    fig.suptitle('Luna-16: модель без вращения Муны и телеметрия KSP\nСкорости в инерциальной системе; общий участок до более раннего касания')
-    fig.savefig(output/'comparison.png', dpi=160)
+    if models is None:
+        fig.suptitle('Luna-16: модель без вращения Муны и телеметрия KSP\nСкорости в инерциальной системе; общий участок до более раннего касания')
+        filename = 'comparison.png'
+    else:
+        fig.suptitle('Один аппарат: Муна и реальная Луна, без вращения\nОдинаковые начальные высота и скорости; каждая линия до своего касания')
+        filename = 'mun_vs_moon.png'
+    fig.savefig(output/filename, dpi=160)
     plt.close(fig)
     return True
 
@@ -297,28 +325,30 @@ def main():
     parser.add_argument('--dt', type=float, default=0.01)
     parser.add_argument('--control-period', type=float, default=0.05)
     args = parser.parse_args()
-    p, initial, metadata, rows = load_experiment(args.data)
+
+    # 1. МУНА: параметры опорного полёта и сравнение с телеметрией KSP.
+    mun_parameters, mun_initial, metadata, rows = load_experiment(args.data)
     print('Решаю пять ОДУ без вращения Муны; KSP и kRPC не используются.', flush=True)
-    model, stopped = simulate(p, initial, args.dt, args.control_period)
-    finer, _ = simulate(p, initial, args.dt/2, args.control_period)
+    mun_model, mun_stopped = simulate(mun_parameters, mun_initial, args.dt, args.control_period)
+    mun_finer, _ = simulate(mun_parameters, mun_initial, args.dt/2, args.control_period)
     contact = next(e for e in metadata['events'] if e['event'] == 'touchdown')
-    paired, errors = compare(model, measured_series(rows), contact['t_s'])
-    used_model = initial[4]-model[-1]['mass_kg']
-    used_ksp = initial[4]-contact['mass_kg']
+    paired, errors = compare(mun_model, measured_series(rows), contact['t_s'])
+    used_model = mun_initial[4]-mun_model[-1]['mass_kg']
+    used_ksp = mun_initial[4]-contact['mass_kg']
     summary = dict(source=str(args.data.resolve()),
                    model='planar five-state inertial polar ODE; no body rotation; flat terrain',
                    comparison_velocity_frame='body.non_rotating_reference_frame',
                    flight_guidance_velocity_frame='body.reference_frame (unchanged autopilot)',
                    integrator='RK4; held throttle between control updates', dt_s=args.dt,
                    control_period_s=args.control_period,
-                   parameters=vars(p), initial_state=dict(zip(('r_m','phi_rad','vr_m_s','vphi_m_s','mass_kg'), initial)),
-                   model_touchdown_s=model[-1]['t_s'], ksp_touchdown_s=contact['t_s'],
-                   touchdown_error_s=model[-1]['t_s']-contact['t_s'],
-                   model_control_stopped_s=stopped,
+                   parameters=vars(mun_parameters), initial_state=dict(zip(('r_m','phi_rad','vr_m_s','vphi_m_s','mass_kg'), mun_initial)),
+                   model_touchdown_s=mun_model[-1]['t_s'], ksp_touchdown_s=contact['t_s'],
+                   touchdown_error_s=mun_model[-1]['t_s']-contact['t_s'],
+                   model_control_stopped_s=mun_stopped,
                    model_propellant_used_kg=used_model, ksp_propellant_used_kg=used_ksp,
                    propellant_error_kg=used_model-used_ksp,
-                   finer_dt_s=args.dt/2, finer_touchdown_s=finer[-1]['t_s'],
-                   step_halving_touchdown_difference_s=finer[-1]['t_s']-model[-1]['t_s'],
+                   finer_dt_s=args.dt/2, finer_touchdown_s=mun_finer[-1]['t_s'],
+                   step_halving_touchdown_difference_s=mun_finer[-1]['t_s']-mun_model[-1]['t_s'],
                    comparison_spacing_s=0.25, comparison_end_s=paired[-1]['t_s'], errors=errors,
                    assumptions=[
                        'Тяга модели мгновенно ориентирована против инерциальной скорости; динамика поворота отсутствует.',
@@ -332,16 +362,89 @@ def main():
                        'Ускорение времени KSP не применяется к физическому времени расчёта.',
                        'Тот же эксперимент использован для задания геометрии: это воспроизведение, не независимая проверка.'])
     args.output.mkdir(parents=True, exist_ok=True)
-    write_csv(args.output/'model.csv', model)
+    write_csv(args.output/'model.csv', mun_model)
     write_csv(args.output/'comparison.csv', paired)
     (args.output/'metrics.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding='utf-8')
     plotted = plot_results(paired, args.output)
-    print(f"Касание: модель {model[-1]['t_s']:.3f} с; KSP {contact['t_s']:.3f} с.")
+    print(f"Касание: модель {mun_model[-1]['t_s']:.3f} с; KSP {contact['t_s']:.3f} с.")
     print(f"Расхождение времени: {summary['touchdown_error_s']:+.3f} с.")
     print(f"Уменьшение шага вдвое меняет время на {summary['step_halving_touchdown_difference_s']:+.4f} с.")
     print(f'Результаты: {args.output.resolve()}')
     if not plotted:
         print('График пропущен: matplotlib не установлен. CSV и JSON сохранены.')
+
+    # 2. ЛУНА: тот же аппарат и начальная высота, меняются только параметры тела.
+    print('Считаю отдельно посадку на реальную Луну с тем же аппаратом.', flush=True)
+    moon_parameters, moon_initial = parameters_for_body(
+        mun_parameters, mun_initial, radius=MOON_RADIUS_M, mu=MOON_MU_M3_S2,
+    )
+    moon_model, moon_stopped = simulate(moon_parameters, moon_initial, args.dt, args.control_period)
+    moon_finer, _ = simulate(moon_parameters, moon_initial, args.dt/2, args.control_period)
+    moon_output = args.output/'moon'
+    moon_output.mkdir(parents=True, exist_ok=True)
+    write_csv(moon_output/'model.csv', moon_model)
+
+    # 3. СРАВНЕНИЕ МУНЫ И ЛУНЫ: два расчёта, а не ошибка относительно телеметрии.
+    scenarios = [
+        ('Муна', mun_parameters, mun_initial, mun_model, mun_stopped, mun_finer),
+        ('Луна', moon_parameters, moon_initial, moon_model, moon_stopped, moon_finer),
+    ]
+    totals = []
+    for name, parameters, initial, trajectory, stopped, finer in scenarios:
+        last = trajectory[-1]
+        totals.append(dict(
+            body=name, radius_m=parameters.radius, mu_m3_s2=parameters.mu,
+            controller_gravity_m_s2=parameters.gravity,
+            initial_height_m=initial[0]-parameters.radius-parameters.terrain_elevation,
+            initial_vertical_speed_m_s=initial[2], initial_tangential_speed_m_s=initial[3],
+            initial_mass_kg=initial[4], thrust_n=parameters.thrust, isp_s=parameters.isp,
+            touchdown_s=last['t_s'], control_stopped_s=stopped,
+            propellant_used_kg=initial[4]-last['mass_kg'],
+            touchdown_vertical_speed_m_s=last['vertical_speed_m_s'],
+            touchdown_horizontal_speed_m_s=last['horizontal_speed_m_s'],
+            step_halving_touchdown_difference_s=finer[-1]['t_s']-last['t_s'],
+        ))
+    write_csv(args.output/'mun_vs_moon_summary.csv', totals)
+    differences = {}
+    for key in ('touchdown_s', 'propellant_used_kg'):
+        delta = totals[1][key]-totals[0][key]
+        differences[key] = dict(moon_minus_mun=delta, percent_of_mun=100*delta/totals[0][key])
+    comparison = dict(
+        purpose='Влияние параметров тела на посадку одного и того же аппарата',
+        moon_parameters_source=MOON_PARAMETERS_SOURCE,
+        mun_parameters=vars(mun_parameters), moon_parameters=vars(moon_parameters),
+        mun_initial_state=list(mun_initial), moon_initial_state=list(moon_initial),
+        integrator='RK4; held throttle between control updates', dt_s=args.dt,
+        control_period_s=args.control_period, scenarios=totals, differences=differences,
+        files=dict(mun_model='model.csv', moon_model='moon/model.csv',
+                   summary='mun_vs_moon_summary.csv'),
+        assumptions=[
+            'Одинаковые аппарат, масса, запас топлива, начальные высота над поверхностью и скорости.',
+            'Радиус начального состояния пересчитан; прежнее расстояние до центра не копируется.',
+            'Изменены радиус, гравитационный параметр и ускорение в регуляторе; g0 в Isp неизменно.',
+            'Высотная поправка поверхности и геометрия касания одинаковы; это не измеренный рельеф реальной Луны.',
+            'Обе расчётные модели не учитывают вращение и используют инерциальную скорость.',
+            'Каждая траектория рассчитывается до своего первого касания; продолжение после удара не моделируется.',
+            'Разности сценариев не являются ошибками измерений или проверкой исторической миссии Луна-16.',
+        ],
+    )
+    (args.output/'mun_vs_moon_metrics.json').write_text(
+        json.dumps(comparison, ensure_ascii=False, indent=2), encoding='utf-8',
+    )
+    body_plot = plot_results(None, args.output, models=[('Муна — расчёт', mun_model),
+                                                      ('Луна — расчёт', moon_model)])
+    for result in totals:
+        print(f"{result['body']}: касание {result['touchdown_s']:.3f} с; "
+              f"расход {result['propellant_used_kg']:.3f} кг; "
+              f"Vверт={result['touchdown_vertical_speed_m_s']:.3f} м/с; "
+              f"Vкас={result['touchdown_horizontal_speed_m_s']:.3f} м/с.")
+    print(f"Луна минус Муна: время {differences['touchdown_s']['moon_minus_mun']:+.3f} с; "
+          f"топливо {differences['propellant_used_kg']['moon_minus_mun']:+.3f} кг.")
+    if body_plot:
+        print(f"Графики двух сценариев: {args.output/'mun_vs_moon.png'}")
+    else:
+        print('Графики двух сценариев пропущены: matplotlib не установлен; численные данные сохранены.')
+
 
 
 if __name__ == '__main__':

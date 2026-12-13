@@ -1,0 +1,189 @@
+{
+  "purpose": "Влияние параметров тела на посадку одного и того же аппарата",
+  "moon_parameters_source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "mun_parameters": {
+    "mu": 65138397520.78069,
+    "radius": 200000.0,
+    "gravity": 1.629016227964847,
+    "thrust": 128000.0,
+    "isp": 290.0,
+    "dry_mass": 3531.500244140625,
+    "terrain_elevation": 3618.1740440755384,
+    "contact_clearance": 2.207716075150529,
+    "settings": {
+      "descent_speed_profile": [
+        [
+          15000.0,
+          -85.0
+        ],
+        [
+          8000.0,
+          -65.0
+        ],
+        [
+          4000.0,
+          -45.0
+        ],
+        [
+          2000.0,
+          -30.0
+        ],
+        [
+          800.0,
+          -18.0
+        ],
+        [
+          300.0,
+          -10.0
+        ],
+        [
+          100.0,
+          -6.0
+        ],
+        [
+          30.0,
+          -3.0
+        ]
+      ],
+      "descent_burn_margin": 1.12,
+      "descent_burn_buffer_m": 100.0,
+      "touchdown_altitude_m": 4.0,
+      "touchdown_vertical_speed_m_s": 1.5,
+      "touchdown_horizontal_speed_m_s": 2.0,
+      "site_latitude_deg": -5.5550489109222525,
+      "site_longitude_deg": -95.47106103407121
+    }
+  },
+  "moon_parameters": {
+    "mu": 4902800000000.0,
+    "radius": 1737400.0,
+    "gravity": 1.6242188374693094,
+    "thrust": 128000.0,
+    "isp": 290.0,
+    "dry_mass": 3531.500244140625,
+    "terrain_elevation": 3618.1740440755384,
+    "contact_clearance": 2.207716075150529,
+    "settings": {
+      "descent_speed_profile": [
+        [
+          15000.0,
+          -85.0
+        ],
+        [
+          8000.0,
+          -65.0
+        ],
+        [
+          4000.0,
+          -45.0
+        ],
+        [
+          2000.0,
+          -30.0
+        ],
+        [
+          800.0,
+          -18.0
+        ],
+        [
+          300.0,
+          -10.0
+        ],
+        [
+          100.0,
+          -6.0
+        ],
+        [
+          30.0,
+          -3.0
+        ]
+      ],
+      "descent_burn_margin": 1.12,
+      "descent_burn_buffer_m": 100.0,
+      "touchdown_altitude_m": 4.0,
+      "touchdown_vertical_speed_m_s": 1.5,
+      "touchdown_horizontal_speed_m_s": 2.0,
+      "site_latitude_deg": -5.5550489109222525,
+      "site_longitude_deg": -95.47106103407121
+    }
+  },
+  "mun_initial_state": [
+    248605.6391507634,
+    0.0,
+    -13.334543403370995,
+    82.83365293972828,
+    12446.451171875
+  ],
+  "moon_initial_state": [
+    1786005.6391507634,
+    0.0,
+    -13.334543403370995,
+    82.83365293972828,
+    12446.451171875
+  ],
+  "integrator": "RK4; held throttle between control updates",
+  "dt_s": 0.01,
+  "control_period_s": 0.05,
+  "scenarios": [
+    {
+      "body": "Муна",
+      "radius_m": 200000.0,
+      "mu_m3_s2": 65138397520.78069,
+      "controller_gravity_m_s2": 1.629016227964847,
+      "initial_height_m": 44987.46510668786,
+      "initial_vertical_speed_m_s": -13.334543403370995,
+      "initial_tangential_speed_m_s": 82.83365293972828,
+      "initial_mass_kg": 12446.451171875,
+      "thrust_n": 128000.0,
+      "isp_s": 290.0,
+      "touchdown_s": 353.34732143541663,
+      "control_stopped_s": 352.24999999999613,
+      "propellant_used_kg": 1898.8116421009927,
+      "touchdown_vertical_speed_m_s": -2.4659376846271988,
+      "touchdown_horizontal_speed_m_s": 3.929590392292387e-36,
+      "step_halving_touchdown_difference_s": -2.5786448532016948e-09
+    },
+    {
+      "body": "Луна",
+      "radius_m": 1737400.0,
+      "mu_m3_s2": 4902800000000.0,
+      "controller_gravity_m_s2": 1.6242188374693094,
+      "initial_height_m": 44987.46510668786,
+      "initial_vertical_speed_m_s": -13.334543403370995,
+      "initial_tangential_speed_m_s": 82.83365293972828,
+      "initial_mass_kg": 12446.451171875,
+      "thrust_n": 128000.0,
+      "isp_s": 290.0,
+      "touchdown_s": 310.5256807166959,
+      "control_stopped_s": 309.449999999935,
+      "propellant_used_kg": 2038.2387724456294,
+      "touchdown_vertical_speed_m_s": -2.533104389470205,
+      "touchdown_horizontal_speed_m_s": 2.5129061969614677e-33,
+      "step_halving_touchdown_difference_s": -1.3965859579911921e-08
+    }
+  ],
+  "differences": {
+    "touchdown_s": {
+      "moon_minus_mun": -42.821640718720744,
+      "percent_of_mun": -12.11885250601723
+    },
+    "propellant_used_kg": {
+      "moon_minus_mun": 139.42713034463668,
+      "percent_of_mun": 7.342862622769875
+    }
+  },
+  "files": {
+    "mun_model": "model.csv",
+    "moon_model": "moon/model.csv",
+    "summary": "mun_vs_moon_summary.csv"
+  },
+  "assumptions": [
+    "Одинаковые аппарат, масса, запас топлива, начальные высота над поверхностью и скорости.",
+    "Радиус начального состояния пересчитан; прежнее расстояние до центра не копируется.",
+    "Изменены радиус, гравитационный параметр и ускорение в регуляторе; g0 в Isp неизменно.",
+    "Высотная поправка поверхности и геометрия касания одинаковы; это не измеренный рельеф реальной Луны.",
+    "Обе расчётные модели не учитывают вращение и используют инерциальную скорость.",
+    "Каждая траектория рассчитывается до своего первого касания; продолжение после удара не моделируется.",
+    "Разности сценариев не являются ошибками измерений или проверкой исторической миссии Луна-16."
+  ]
+}

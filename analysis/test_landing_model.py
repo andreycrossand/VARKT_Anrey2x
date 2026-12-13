@@ -76,6 +76,27 @@ class ModelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             model.simulate(self.p, self.initial, dt=0)
 
+    def test_body_change_preserves_vehicle_and_local_initial_state(self):
+        moon, initial = model.parameters_for_body(
+            self.p, self.initial, radius=model.MOON_RADIUS_M, mu=model.MOON_MU_M3_S2,
+        )
+        self.assertAlmostEqual(initial[0]-moon.radius-moon.terrain_elevation,
+                               self.initial[0]-self.p.radius-self.p.terrain_elevation)
+        self.assertEqual(initial[1:], self.initial[1:])
+        for name in ('thrust', 'isp', 'dry_mass', 'terrain_elevation', 'contact_clearance', 'settings'):
+            self.assertEqual(getattr(moon, name), getattr(self.p, name))
+        self.assertEqual(moon.gravity, moon.mu/moon.radius**2)
+        self.assertNotEqual(initial[0], self.initial[0])
+
+    def test_new_body_changes_gravity_but_not_propellant_flow(self):
+        moon, initial = model.parameters_for_body(
+            self.p, self.initial, radius=model.MOON_RADIUS_M, mu=model.MOON_MU_M3_S2,
+        )
+        falling = (initial[0], 0, 0, 0, initial[4])
+        self.assertAlmostEqual(model.rhs(falling, moon, 0)[2], -moon.mu/initial[0]**2)
+        self.assertAlmostEqual(model.rhs(initial, moon, .6)[4],
+                               model.rhs(self.initial, self.p, .6)[4])
+
 
 if __name__ == '__main__':
     unittest.main()
