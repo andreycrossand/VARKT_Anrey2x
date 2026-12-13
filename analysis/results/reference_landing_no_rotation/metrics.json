@@ -73,9 +73,6 @@
   "model_propellant_used_kg": 1898.8116421009927,
   "ksp_propellant_used_kg": 1872.021484375,
   "propellant_error_kg": 26.790157725992685,
-  "finer_dt_s": 0.005,
-  "finer_touchdown_s": 353.347321432838,
-  "step_halving_touchdown_difference_s": -2.5786448532016948e-09,
   "comparison_spacing_s": 0.25,
   "comparison_end_s": 344.25,
   "errors": {

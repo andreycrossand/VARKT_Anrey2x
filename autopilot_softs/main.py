@@ -69,7 +69,7 @@ def normalized(vector):# Единичный вектор того же напр�
     return tuple(component / length for component in vector)
 
 
-def point_opposite_velocity(vessel, autopilot, frame) -> tuple[float, float]:# разворачивает вектор скорости так чтоб погасить и вертикальную скорость до минимума и горизонтальную
+def point_opposite_velocity(vessel, autopilot, frame) -> tuple[float, float]:# разворачивает вектор скорости так, чтоб погасить и вертикальную скорость до минимума и горизонтальную
     position = vessel.position(frame)
     velocity = vessel.velocity(frame)
     up = normalized(position)
@@ -269,7 +269,7 @@ def run() -> None: # Весь путь с использованием пред�
     control.rcs = False
     print("Начинаю совмещённое ретроградное торможение.")
     previous_report_altitude = float("inf")
-    zero_thrust_since = None # Обнуление таймера для проверки того что при включенном газе чтото происходит
+    zero_thrust_since = None # Обнуление таймера для проверки того что при включенном газе что-то происходит
     while True:
         vertical_speed, horizontal_speed = point_opposite_velocity(vessel, autopilot, frame)
         flight = vessel.flight(body.reference_frame)

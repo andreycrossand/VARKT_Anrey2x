@@ -330,7 +330,6 @@ def main():
     mun_parameters, mun_initial, metadata, rows = load_experiment(args.data)
     print('Решаю пять ОДУ без вращения Муны; KSP и kRPC не используются.', flush=True)
     mun_model, mun_stopped = simulate(mun_parameters, mun_initial, args.dt, args.control_period)
-    mun_finer, _ = simulate(mun_parameters, mun_initial, args.dt/2, args.control_period)
     contact = next(e for e in metadata['events'] if e['event'] == 'touchdown')
     paired, errors = compare(mun_model, measured_series(rows), contact['t_s'])
     used_model = mun_initial[4]-mun_model[-1]['mass_kg']
@@ -347,8 +346,6 @@ def main():
                    model_control_stopped_s=mun_stopped,
                    model_propellant_used_kg=used_model, ksp_propellant_used_kg=used_ksp,
                    propellant_error_kg=used_model-used_ksp,
-                   finer_dt_s=args.dt/2, finer_touchdown_s=mun_finer[-1]['t_s'],
-                   step_halving_touchdown_difference_s=mun_finer[-1]['t_s']-mun_model[-1]['t_s'],
                    comparison_spacing_s=0.25, comparison_end_s=paired[-1]['t_s'], errors=errors,
                    assumptions=[
                        'Тяга модели мгновенно ориентирована против инерциальной скорости; динамика поворота отсутствует.',
@@ -368,7 +365,6 @@ def main():
     plotted = plot_results(paired, args.output)
     print(f"Касание: модель {mun_model[-1]['t_s']:.3f} с; KSP {contact['t_s']:.3f} с.")
     print(f"Расхождение времени: {summary['touchdown_error_s']:+.3f} с.")
-    print(f"Уменьшение шага вдвое меняет время на {summary['step_halving_touchdown_difference_s']:+.4f} с.")
     print(f'Результаты: {args.output.resolve()}')
     if not plotted:
         print('График пропущен: matplotlib не установлен. CSV и JSON сохранены.')
@@ -379,18 +375,17 @@ def main():
         mun_parameters, mun_initial, radius=MOON_RADIUS_M, mu=MOON_MU_M3_S2,
     )
     moon_model, moon_stopped = simulate(moon_parameters, moon_initial, args.dt, args.control_period)
-    moon_finer, _ = simulate(moon_parameters, moon_initial, args.dt/2, args.control_period)
     moon_output = args.output/'moon'
     moon_output.mkdir(parents=True, exist_ok=True)
     write_csv(moon_output/'model.csv', moon_model)
 
     # 3. СРАВНЕНИЕ МУНЫ И ЛУНЫ: два расчёта, а не ошибка относительно телеметрии.
     scenarios = [
-        ('Муна', mun_parameters, mun_initial, mun_model, mun_stopped, mun_finer),
-        ('Луна', moon_parameters, moon_initial, moon_model, moon_stopped, moon_finer),
+        ('Муна', mun_parameters, mun_initial, mun_model, mun_stopped),
+        ('Луна', moon_parameters, moon_initial, moon_model, moon_stopped),
     ]
     totals = []
-    for name, parameters, initial, trajectory, stopped, finer in scenarios:
+    for name, parameters, initial, trajectory, stopped in scenarios:
         last = trajectory[-1]
         totals.append(dict(
             body=name, radius_m=parameters.radius, mu_m3_s2=parameters.mu,
@@ -402,7 +397,6 @@ def main():
             propellant_used_kg=initial[4]-last['mass_kg'],
             touchdown_vertical_speed_m_s=last['vertical_speed_m_s'],
             touchdown_horizontal_speed_m_s=last['horizontal_speed_m_s'],
-            step_halving_touchdown_difference_s=finer[-1]['t_s']-last['t_s'],
         ))
     write_csv(args.output/'mun_vs_moon_summary.csv', totals)
     differences = {}

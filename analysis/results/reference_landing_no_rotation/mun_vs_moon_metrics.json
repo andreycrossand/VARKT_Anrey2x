@@ -140,8 +140,7 @@
       "control_stopped_s": 352.24999999999613,
       "propellant_used_kg": 1898.8116421009927,
       "touchdown_vertical_speed_m_s": -2.4659376846271988,
-      "touchdown_horizontal_speed_m_s": 3.929590392292387e-36,
-      "step_halving_touchdown_difference_s": -2.5786448532016948e-09
+      "touchdown_horizontal_speed_m_s": 3.929590392292387e-36
     },
     {
       "body": "Луна",
@@ -158,8 +157,7 @@
       "control_stopped_s": 309.449999999935,
       "propellant_used_kg": 2038.2387724456294,
       "touchdown_vertical_speed_m_s": -2.533104389470205,
-      "touchdown_horizontal_speed_m_s": 2.5129061969614677e-33,
-      "step_halving_touchdown_difference_s": -1.3965859579911921e-08
+      "touchdown_horizontal_speed_m_s": 2.5129061969614677e-33
     }
   ],
   "differences": {
