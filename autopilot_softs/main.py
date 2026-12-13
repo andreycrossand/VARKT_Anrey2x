@@ -203,7 +203,7 @@ def target_descent_speed(radar_altitude: float) -> float: # Возвращает
     return -0.8
 
 
-def emergency_stop() -> None:# При аварийных ситуациях отрубает движки врубает стабилизатор и ждет ручного управления
+def emergency_stop() -> None:# При аварийных ситуациях отрубает движки, врубает стабилизатор и ждет ручного управления
     try:
         conn = krpc.connect(name="Luna-16 landing emergency stop")
         vessel = conn.space_center.active_vessel
