@@ -1,5 +1,5 @@
 {
-  "source": "/Users/andrejglyva/Desktop/MAI/Луна-16_KSP/telemetry/reference_landing_20261208_012101",
+  "source": "/Users/andrejglyva/Desktop/MAI/Луна-16_KSP/Материалы_курсовой/Телеметрия/reference_landing_20261208_012101",
   "model": "planar five-state inertial polar ODE; no body rotation; flat terrain",
   "comparison_velocity_frame": "body.non_rotating_reference_frame",
   "flight_guidance_velocity_frame": "body.reference_frame (unchanged autopilot)",

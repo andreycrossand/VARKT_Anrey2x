@@ -1,14 +1,14 @@
 """Посадка на Муну и Луну: общие пять ОДУ и RK4, разные параметры тела.
 
 Запуск из корня проекта:
-    .venv/bin/python analysis/landing_model.py
+    .venv/bin/python Посадка_и_модель/landing_model.py
 Для расчёта нужны только стандартные библиотеки Python. Если установлен
 matplotlib, дополнительно сохраняется график. kRPC и запущенный KSP не нужны.
 
 Модель: центральная гравитация, переменная масса, мгновенное ретроградное
 наведение, газ с дискретным обновлением. Вращением Муны пренебрегаем:
 наведение и выбор газа используют инерциальные скорости, как в документе
-«Физическая_и_математическая_модель_Луна-16_упрощённая.docx».
+«Материалы_курсовой/main.docx».
 Рабочий посадочный автопилот по-прежнему использует скорость поверхности.
 Для сравнения из телеметрии берутся именно инерциальные скорости.
 Поверхность — сфера на высоте местности в точке фактического касания.
@@ -33,7 +33,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCE = ROOT / 'telemetry/reference_landing_20261208_012101'
+REFERENCE = ROOT / 'Материалы_курсовой/Телеметрия/reference_landing_20261208_012101'
 G0 = 9.80665
 MOON_RADIUS_M = 1_737_400.0
 MOON_MU_M3_S2 = 4.902800e12
@@ -321,7 +321,7 @@ def plot_results(paired, output, *, models=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=REFERENCE)
-    parser.add_argument('--output', type=Path, default=ROOT/'analysis/results/reference_landing_no_rotation')
+    parser.add_argument('--output', type=Path, default=ROOT/'Материалы_курсовой/Результаты_расчётов')
     parser.add_argument('--dt', type=float, default=0.01)
     parser.add_argument('--control-period', type=float, default=0.05)
     args = parser.parse_args()

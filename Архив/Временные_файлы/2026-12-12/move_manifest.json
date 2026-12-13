@@ -1,0 +1,322 @@
+[
+  {
+    "source": ".DS_Store",
+    "destination": "quarantine/2026-12-12/generated/.DS_Store",
+    "bytes": 8196,
+    "sha256": "11590b956288e92fe6526e927955f57dd45cc1106fce4dc7bc29b195c5e6879d",
+    "reason": "Служебный файл Finder",
+    "kind": "generated"
+  },
+  {
+    "source": "analysis/__pycache__/landing_model.cpython-312.pyc",
+    "destination": "quarantine/2026-12-12/generated/analysis/__pycache__/landing_model.cpython-312.pyc",
+    "bytes": 28922,
+    "sha256": "386a77536c09ad98f1482861025ebef044452445849f54937dcd86002b51a20d",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "analysis/__pycache__/landing_model.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/analysis/__pycache__/landing_model.cpython-314.pyc",
+    "bytes": 32192,
+    "sha256": "6f4c190dcd9ab320d5aa18dc0f4874d508fb8b2287d5b385ebfcfeea141262a1",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "analysis/__pycache__/test_landing_model.cpython-312.pyc",
+    "destination": "quarantine/2026-12-12/generated/analysis/__pycache__/test_landing_model.cpython-312.pyc",
+    "bytes": 6353,
+    "sha256": "88bb4b03809d30fc00598ecaa35ee21bf9659a18d8f0e02b7829acd55356f7bf",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "analysis/__pycache__/test_landing_model.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/analysis/__pycache__/test_landing_model.cpython-314.pyc",
+    "bytes": 8125,
+    "sha256": "fb702a57510b92c15d08b309f53e9dd1cce8c6f2fe8b2a0dfa21a73f787ff320",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/.DS_Store",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/.DS_Store",
+    "bytes": 6148,
+    "sha256": "d93cfc0fb3aa7065ac745ea19586c84e3d64b3b6841523b05bd19a9a52f0cb66",
+    "reason": "Служебный файл Finder",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/__pycache__/landing_support.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/__pycache__/landing_support.cpython-314.pyc",
+    "bytes": 55625,
+    "sha256": "19942190e96858a21354eb66fef0de4451325755a84ba789f95daaf6c5597545",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/__pycache__/main.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/__pycache__/main.cpython-314.pyc",
+    "bytes": 20556,
+    "sha256": "4c87dc5005d1c09533edb0c1e7e62c8fb18bda3c9dc00c1a840cc23451cd26ba",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/__pycache__/main_support.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/__pycache__/main_support.cpython-314.pyc",
+    "bytes": 51883,
+    "sha256": "7abe0b8de51292c2b63c6591370cd9b19c944856dc773f3a2dd1cd22f69f9e43",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/__pycache__/mun_landing_autopilot.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/__pycache__/mun_landing_autopilot.cpython-314.pyc",
+    "bytes": 21011,
+    "sha256": "c10ffe2cdba20c56886e2c2e01b2dc17faf3dd023f65adc864859c10c73cbcf4",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/__pycache__/mun_landing_autopilot_горнов.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/__pycache__/mun_landing_autopilot_горнов.cpython-314.pyc",
+    "bytes": 28204,
+    "sha256": "4f5a48a7887df081a977ffed9c7f56d21d23a3b656ca288d1bae32efe701837a",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/__pycache__/mun_landing_autopilot_исправленное52раз.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/__pycache__/mun_landing_autopilot_исправленное52раз.cpython-314.pyc",
+    "bytes": 20606,
+    "sha256": "2d26fb96e421a2d31e4cc2dc9c7c2c63d7ea859ddaadf36a02fb7f32771a2dbc",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/__pycache__/past_support.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/__pycache__/past_support.cpython-314.pyc",
+    "bytes": 51883,
+    "sha256": "c50e98f9b8a3dccd87ff95ce57fa63a0e1c35474e439d6a5ad3e6abce95f9d54",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/backups/20261212_before_minimal_restore/__pycache__/mun_landing_autopilot.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/backups/20261212_before_minimal_restore/__pycache__/mun_landing_autopilot.cpython-314.pyc",
+    "bytes": 28231,
+    "sha256": "6df81ca7c30e2c3168cdbfb315d858874b601a322feeab4a625de4a7991bab3a",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/backups/landing_with_telemetry_20261212/__pycache__/landing_support_with_telemetry.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/backups/landing_with_telemetry_20261212/__pycache__/landing_support_with_telemetry.cpython-314.pyc",
+    "bytes": 55680,
+    "sha256": "5f920a9f258c87f12fd6608c7b8197b16c7b7d9eea9de5d03075771e82cf23e5",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "autopilot_softs/backups/landing_with_telemetry_20261212/__pycache__/mun_landing_autopilot_with_telemetry.cpython-314.pyc",
+    "destination": "quarantine/2026-12-12/generated/autopilot_softs/backups/landing_with_telemetry_20261212/__pycache__/mun_landing_autopilot_with_telemetry.cpython-314.pyc",
+    "bytes": 21081,
+    "sha256": "8ed6097db73b1e5f78a7aab46069862e5c7a9bac57bda4a650dcfc24bdac7f1e",
+    "reason": "Кэш Python; восстанавливается интерпретатором",
+    "kind": "generated"
+  },
+  {
+    "source": "research/.DS_Store",
+    "destination": "quarantine/2026-12-12/generated/research/.DS_Store",
+    "bytes": 6148,
+    "sha256": "1932425039824561f283e5e3cf4f379cf24c07ac5d51fdece9f7c49e29cf1a74",
+    "reason": "Служебный файл Finder",
+    "kind": "generated"
+  },
+  {
+    "source": "research/Конспект_модели/.DS_Store",
+    "destination": "quarantine/2026-12-12/generated/research/Конспект_модели/.DS_Store",
+    "bytes": 6148,
+    "sha256": "889d931286550104ae4555fab07b6447856b8288b784f67a31473c9ad600a128",
+    "reason": "Служебный файл Finder",
+    "kind": "generated"
+  },
+  {
+    "source": "research/Конспект_посадки_Luna16/.DS_Store",
+    "destination": "quarantine/2026-12-12/generated/research/Конспект_посадки_Luna16/.DS_Store",
+    "bytes": 6148,
+    "sha256": "ad45a3caf06393cedc5f3c982f7ccf4e79129449515f254f5494c6cd76bba985",
+    "reason": "Служебный файл Finder",
+    "kind": "generated"
+  },
+  {
+    "source": "research/Конспект_физическая_модель/.DS_Store",
+    "destination": "quarantine/2026-12-12/generated/research/Конспект_физическая_модель/.DS_Store",
+    "bytes": 6148,
+    "sha256": "58825faec4bad5e2a67562db19e03c667162136eb75e3ab90396dfd5e96d4e3e",
+    "reason": "Служебный файл Finder",
+    "kind": "generated"
+  },
+  {
+    "source": "telemetry/.DS_Store",
+    "destination": "quarantine/2026-12-12/generated/telemetry/.DS_Store",
+    "bytes": 8196,
+    "sha256": "da97e20d895a53ab323b6e62b96ab10f1d543d5c6df2af12e943e87d8191488b",
+    "reason": "Служебный файл Finder",
+    "kind": "generated"
+  },
+  {
+    "source": "Инструкция_по_автопилоту.pdf",
+    "destination": "quarantine/2026-12-12/duplicates/Инструкция_по_автопилоту.pdf",
+    "bytes": 87086,
+    "sha256": "0dfcc9bda95fe8b95fd0c6a4f3f8e66f50888c5418fb98828819739a84c1e1ce",
+    "reason": "Точный дубль инструкции, сохранённой в архиве документов",
+    "kind": "duplicate"
+  },
+  {
+    "source": "research/Конспект_модели/images/forces.png",
+    "destination": "quarantine/2026-12-12/duplicates/research/Конспект_модели/images/forces.png",
+    "bytes": 97754,
+    "sha256": "f2eb7a3b9c022201bc0ecc2176789e3b1bd0f9856146cccbdb97d04462283e74",
+    "reason": "Точная копия схемы; экземпляр рядом с использующим её main.tex сохранён",
+    "kind": "duplicate"
+  },
+  {
+    "source": "research/Конспект_физическая_модель/images/forces.png",
+    "destination": "quarantine/2026-12-12/duplicates/research/Конспект_физическая_модель/images/forces.png",
+    "bytes": 97754,
+    "sha256": "f2eb7a3b9c022201bc0ecc2176789e3b1bd0f9856146cccbdb97d04462283e74",
+    "reason": "Точная копия схемы; экземпляр рядом с использующим её main.tex сохранён",
+    "kind": "duplicate"
+  },
+  {
+    "source": "research/Схема_сил_и_скоростей.png",
+    "destination": "quarantine/2026-12-12/duplicates/research/Схема_сил_и_скоростей.png",
+    "bytes": 97754,
+    "sha256": "f2eb7a3b9c022201bc0ecc2176789e3b1bd0f9856146cccbdb97d04462283e74",
+    "reason": "Точная копия схемы; экземпляр рядом с использующим её main.tex сохранён",
+    "kind": "duplicate"
+  },
+  {
+    "source": "analysis/results/reference_landing/comparison.csv",
+    "destination": "archive/analysis/reference_landing_with_rotation/comparison.csv",
+    "bytes": 304191,
+    "sha256": "cacc17de556514675b3f740aa22fed9747bc2f48a818ad8a44f0a0dbbb69f57c",
+    "reason": "Предыдущий расчёт с вращением; текущая модель и результаты используют отсутствие вращения",
+    "kind": "history"
+  },
+  {
+    "source": "analysis/results/reference_landing/comparison.png",
+    "destination": "archive/analysis/reference_landing_with_rotation/comparison.png",
+    "bytes": 200604,
+    "sha256": "fcbcd78cc8801a13634e9532078c55c3a4ad5e76bebda10a5194356d6505761b",
+    "reason": "Предыдущий расчёт с вращением; текущая модель и результаты используют отсутствие вращения",
+    "kind": "history"
+  },
+  {
+    "source": "analysis/results/reference_landing/metrics.json",
+    "destination": "archive/analysis/reference_landing_with_rotation/metrics.json",
+    "bytes": 3893,
+    "sha256": "c2407412b04f1531769562fcaede26d82c36918c18328dc8d3580be24659546a",
+    "reason": "Предыдущий расчёт с вращением; текущая модель и результаты используют отсутствие вращения",
+    "kind": "history"
+  },
+  {
+    "source": "analysis/results/reference_landing/model.csv",
+    "destination": "archive/analysis/reference_landing_with_rotation/model.csv",
+    "bytes": 6150404,
+    "sha256": "30233b1cd4e785a9663bddc7c41abf3eeb0bf95968cc093d4be090180b4b816b",
+    "reason": "Предыдущий расчёт с вращением; текущая модель и результаты используют отсутствие вращения",
+    "kind": "history"
+  },
+  {
+    "source": "telemetry/landing_20261212_204524_387nakgp/commands.csv",
+    "destination": "archive/telemetry/landing_tests_2026-12-12/landing_20261212_204524_387nakgp/commands.csv",
+    "bytes": 119946,
+    "sha256": "607a58463d14636145606c1fdd69990094806fc704c523d20b8a5017e0d392b8",
+    "reason": "Дополнительная завершённая посадка; выбранный опорный эксперимент остаётся на прежнем пути",
+    "kind": "history"
+  },
+  {
+    "source": "telemetry/landing_20261212_204524_387nakgp/conditions.json",
+    "destination": "archive/telemetry/landing_tests_2026-12-12/landing_20261212_204524_387nakgp/conditions.json",
+    "bytes": 10207,
+    "sha256": "e8ee0729997b4dea79775e5a83221ba42512f87fd57629e02e64ae4f9e2fc260",
+    "reason": "Дополнительная завершённая посадка; выбранный опорный эксперимент остаётся на прежнем пути",
+    "kind": "history"
+  },
+  {
+    "source": "telemetry/landing_20261212_204524_387nakgp/flight.csv",
+    "destination": "archive/telemetry/landing_tests_2026-12-12/landing_20261212_204524_387nakgp/flight.csv",
+    "bytes": 396709,
+    "sha256": "e66019b95367f26c53ff3c023086854680ea880e7806c3ecd6b87ef22d3103cc",
+    "reason": "Дополнительная завершённая посадка; выбранный опорный эксперимент остаётся на прежнем пути",
+    "kind": "history"
+  },
+  {
+    "source": "telemetry/landing_20261212_204524_387nakgp/mun_landing_autopilot_горнов.py",
+    "destination": "archive/telemetry/landing_tests_2026-12-12/landing_20261212_204524_387nakgp/mun_landing_autopilot_горнов.py",
+    "bytes": 25467,
+    "sha256": "dd20e5f5b067ff9f2434d395c72ca611d23f3732c7c9320ee9d1a304957eedba",
+    "reason": "Дополнительная завершённая посадка; выбранный опорный эксперимент остаётся на прежнем пути",
+    "kind": "history"
+  },
+  {
+    "source": "docs/Физическая_и_математическая_модель_Луна-16.docx",
+    "destination": "archive/documents/model_before_simplification/Физическая_и_математическая_модель_Луна-16.docx",
+    "bytes": 307586,
+    "sha256": "204159a135c87dc9e47964a3f1fb6f776c45f453af8c86cd4de95898a1389a4e",
+    "reason": "Предыдущая документация и ход разработки; не инструкция к текущим именам main.py/main_support.py",
+    "kind": "history"
+  },
+  {
+    "source": "docs/Методичка_landing_support.pdf",
+    "destination": "archive/documents/guides_2026-11-22/Методичка_landing_support.pdf",
+    "bytes": 134611,
+    "sha256": "9fe03b14ee9a25caa266cb88937de35d37cdc6f036c155d5105954dccf65a712",
+    "reason": "Предыдущая документация и ход разработки; не инструкция к текущим именам main.py/main_support.py",
+    "kind": "history"
+  },
+  {
+    "source": "docs/Методичка_mun_landing_autopilot.pdf",
+    "destination": "archive/documents/guides_2026-11-22/Методичка_mun_landing_autopilot.pdf",
+    "bytes": 135741,
+    "sha256": "57a5a8f25164a501c27fe8ba32375e6845755bff5e722854557fdc8069264065",
+    "reason": "Предыдущая документация и ход разработки; не инструкция к текущим именам main.py/main_support.py",
+    "kind": "history"
+  },
+  {
+    "source": "docs/Инструкция_по_автопилоту.pdf",
+    "destination": "archive/documents/guides_previous/Инструкция_по_автопилоту.pdf",
+    "bytes": 87086,
+    "sha256": "0dfcc9bda95fe8b95fd0c6a4f3f8e66f50888c5418fb98828819739a84c1e1ce",
+    "reason": "Предыдущая документация и ход разработки; не инструкция к текущим именам main.py/main_support.py",
+    "kind": "history"
+  },
+  {
+    "source": "docs/Функции_автопилотов.md",
+    "destination": "archive/documents/development_notes/Функции_автопилотов.md",
+    "bytes": 7364,
+    "sha256": "776854807735424a44f2e7314c4b6162c5b24ab267131751e4df78dd552457e4",
+    "reason": "Предыдущая документация и ход разработки; не инструкция к текущим именам main.py/main_support.py",
+    "kind": "history"
+  },
+  {
+    "source": "docs/Технический_отчёт_Луна-16.md",
+    "destination": "archive/documents/development_notes/Технический_отчёт_Луна-16.md",
+    "bytes": 26158,
+    "sha256": "164218b8ea8669a584b712513361e1a732184c6555712366540f05e2410f9023",
+    "reason": "Предыдущая документация и ход разработки; не инструкция к текущим именам main.py/main_support.py",
+    "kind": "history"
+  },
+  {
+    "source": "docs/Изменения_автопилота_Горнова.md",
+    "destination": "archive/documents/development_notes/Изменения_автопилота_Горнова.md",
+    "bytes": 5246,
+    "sha256": "5aaf26eabf0c3292410fe54ec50add9f451b56c428e1a09f4378a16da2eb801b",
+    "reason": "Предыдущая документация и ход разработки; не инструкция к текущим именам main.py/main_support.py",
+    "kind": "history"
+  }
+]

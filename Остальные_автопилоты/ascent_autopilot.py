@@ -545,7 +545,7 @@ def execute_node(conn, vessel, node, state: FlightState):
 
 
 def telemetry_path() -> Path:
-    directory = Path(__file__).resolve().parent / "telemetry"
+    directory = Path(__file__).resolve().parents[1] / "Материалы_курсовой" / "Телеметрия" / "Выведение"
     directory.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     return directory / f"ascent_{stamp}.csv"

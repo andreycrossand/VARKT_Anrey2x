@@ -1,1 +1,2 @@
 krpc==0.7.0
+matplotlib==3.11.2

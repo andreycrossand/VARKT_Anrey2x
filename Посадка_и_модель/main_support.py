@@ -37,7 +37,7 @@ class LandingTelemetry:
         self.space_center, self.vessel, self.body = space_center, vessel, body
         self.frame = body.non_rotating_reference_frame
         self.surface_frame = body.reference_frame
-        parent = Path(__file__).resolve().parents[1] / "telemetry"
+        parent = Path(__file__).resolve().parents[1] / "Материалы_курсовой" / "Телеметрия"
         parent.mkdir(parents=True, exist_ok=True)
         self.directory = Path(mkdtemp(
             prefix=datetime.now().strftime("landing_%Y%m%d_%H%M%S_"), dir=parent
